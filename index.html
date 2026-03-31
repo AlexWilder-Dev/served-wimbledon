@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Served Coffee & Juice — Wimbledon's favourite independent coffee shop. Exceptional espresso, fresh pressed juices & warm welcome at 246 Alexandra Road, SW19.">
+  <meta property="og:title" content="Served. | Coffee & Juice — Wimbledon">
+  <meta property="og:description" content="Probably the smoothest coffee in Wimbledon. Definitely the friendliest welcome.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#3C2415">
+  <title>Served. | Coffee & Juice — Wimbledon</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF7F2;
+      --warm-white: #FFFCF7;
+      --charcoal: #2C2C2C;
+      --warm-grey: #8B8680;
+      --espresso: #3C2415;
+      --crema: #D4A574;
+      --latte: #C4A77D;
+      --citrus: #E8A838;
+      --fresh-green: #7A9E7E;
+      --orange-pulp: #E07B39;
+      --text-primary: #2C2C2C;
+      --text-secondary: #8B8680;
+      --bg-primary: #FAF7F2;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-condensed: 'Bebas Neue', sans-serif;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       SKIP LINK
+    ============================================================ */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--espresso);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      z-index: 10000;
+      border-radius: 0 0 8px 8px;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ============================================================
+       CUSTOM CURSOR
+    ============================================================ */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition-property: width, height, border-color, opacity;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--crema);
+      transition-duration: 0.15s;
+      mix-blend-mode: difference;
+      z-index: 9999;
+    }
+
+    .cursor-ring {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid rgba(212, 165, 116, 0.55);
+      transition-duration: 0.35s;
+    }
+
+    .cursor-dot.is-hover { width: 10px; height: 10px; }
+    .cursor-ring.is-hover { width: 56px; height: 56px; border-color: rgba(212, 165, 116, 0.9); }
+
+    /* ============================================================
+       GRAIN OVERLAY
+    ============================================================ */
+    .grain {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9000;
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.75rem 3rem;
+      transition: background 0.5s var(--ease-out), backdrop-filter 0.5s, padding 0.4s var(--ease-out), box-shadow 0.5s;
+    }
+
+    .nav--scrolled {
+      background: rgba(250, 247, 242, 0.9);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 1.1rem 3rem;
+      box-shadow: 0 1px 0 rgba(60, 36, 21, 0.07);
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      transition: color 0.4s;
+    }
+
+    .nav--scrolled .nav-logo { color: var(--espresso); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.75);
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: currentColor;
+      transition: width 0.35s var(--ease-out);
+    }
+
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav--scrolled .nav-links a { color: var(--warm-grey); }
+    .nav--scrolled .nav-links a:hover { color: var(--espresso); }
+
+    .nav-cta {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      border: 1px solid rgba(250, 247, 242, 0.45);
+      border-radius: 100px;
+      color: var(--cream);
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    .nav-cta:hover { background: var(--cream); color: var(--espresso); border-color: var(--cream); }
+    .nav--scrolled .nav-cta { border-color: var(--crema); color: var(--espresso); }
+    .nav--scrolled .nav-cta:hover { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 8vh;
+    }
+
+    .hero-parallax {
+      position: absolute;
+      inset: -25%;
+      will-change: transform;
+    }
+
+    .hero-bg {
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&q=85');
+      background-size: cover;
+      background-position: center;
+      animation: kenBurns 22s ease-out forwards;
+    }
+
+    @keyframes kenBurns {
+      from { transform: scale(1); }
+      to   { transform: scale(1.09); }
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, transparent 20%, rgba(12, 7, 3, 0.5) 100%),
+        linear-gradient(to bottom, rgba(0,0,0,0.28) 0%, transparent 28%, transparent 55%, rgba(0,0,0,0.6) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 3rem;
+      max-width: 1440px;
+      width: 100%;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-family: var(--font-condensed);
+      font-size: 0.72rem;
+      letter-spacing: 0.32em;
+      color: var(--crema);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s 0.35s var(--ease-out), transform 0.8s 0.35s var(--ease-out);
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(5.5rem, 12vw, 11rem);
+      font-weight: 300;
+      line-height: 0.88;
+      color: var(--cream);
+      letter-spacing: -0.025em;
+      margin-bottom: 1.75rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s 0.6s var(--ease-out), transform 1s 0.6s var(--ease-out);
+    }
+
+    .hero-subline {
+      font-family: var(--font-sans);
+      font-size: clamp(0.78rem, 1.1vw, 0.92rem);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: rgba(250, 247, 242, 0.7);
+      text-transform: uppercase;
+      max-width: 400px;
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s 1.05s var(--ease-out), transform 0.8s 1.05s var(--ease-out);
+    }
+
+    .hero-label.revealed,
+    .hero-headline.revealed,
+    .hero-subline.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 3rem;
+      right: 3rem;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      opacity: 0;
+      transition: opacity 0.8s 1.5s var(--ease-out);
+    }
+
+    .scroll-indicator.revealed { opacity: 1; }
+
+    .scroll-indicator-label {
+      font-family: var(--font-condensed);
+      font-size: 0.6rem;
+      letter-spacing: 0.28em;
+      color: rgba(250, 247, 242, 0.45);
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+    }
+
+    .scroll-indicator-line {
+      width: 1px;
+      height: 64px;
+      background: linear-gradient(to bottom, rgba(212, 165, 116, 0.5), transparent);
+      animation: scrollDrip 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scrollDrip {
+      0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.5; }
+      50%       { transform: scaleY(1.15) translateY(5px); opacity: 1; }
+    }
+
+    /* ============================================================
+       SCROLL REVEAL BASE
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-d1 { transition-delay: 0.07s; }
+    .reveal-d2 { transition-delay: 0.14s; }
+    .reveal-d3 { transition-delay: 0.21s; }
+    .reveal-d4 { transition-delay: 0.28s; }
+    .reveal-d5 { transition-delay: 0.35s; }
+    .reveal-d6 { transition-delay: 0.42s; }
+
+    /* ============================================================
+       INTRO
+    ============================================================ */
+    .intro {
+      position: relative;
+      padding: 13rem 2rem 14rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .intro-blob {
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      background: radial-gradient(circle, rgba(232, 168, 56, 0.1) 0%, rgba(212, 165, 116, 0.06) 55%, transparent 75%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: blobDrift 20s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes blobDrift {
+      0%,100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; transform: translate(-50%, -50%) scale(1); }
+      33%      { border-radius: 45% 55% 40% 60% / 60% 40% 60% 40%; transform: translate(-51%, -52%) scale(1.06); }
+      66%      { border-radius: 55% 45% 62% 38% / 42% 58% 50% 50%; transform: translate(-52%, -48%) scale(0.96); }
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      max-width: 840px;
+      text-align: center;
+    }
+
+    .intro-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.8vw, 3.2rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--charcoal);
+      letter-spacing: 0.01em;
+      margin-bottom: 2.25rem;
+    }
+
+    .intro-attribution {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--warm-grey);
+    }
+
+    /* ============================================================
+       SECTION COMMON
+    ============================================================ */
+    .section-eyebrow {
+      font-family: var(--font-condensed);
+      font-size: 0.68rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--crema);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 300;
+      color: var(--charcoal);
+      letter-spacing: -0.01em;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ============================================================
+       MENU
+    ============================================================ */
+    .menu {
+      padding: 7rem 3rem 9rem;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 1.5rem;
+    }
+
+    .menu-hero-image {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 480px;
+    }
+
+    .menu-hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out);
+    }
+
+    .menu-hero-image:hover img { transform: scale(1.04); }
+
+    .menu-card {
+      background: var(--warm-white);
+      border-radius: 20px;
+      padding: 2rem 2rem 1.75rem;
+      transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+      cursor: default;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 56px -14px rgba(60, 36, 21, 0.13);
+    }
+
+    .menu-card-category {
+      font-family: var(--font-condensed);
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
+      color: var(--crema);
+      margin-bottom: 1.2rem;
+    }
+
+    .menu-card-items li {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(139, 134, 128, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .menu-card-items li:last-child { border-bottom: none; }
+
+    .menu-card-items li::before {
+      content: '';
+      display: inline-block;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--crema);
+      flex-shrink: 0;
+    }
+
+    .menu-card--dark {
+      background: var(--espresso);
+    }
+
+    .menu-card--dark .menu-card-category { color: var(--crema); }
+    .menu-card--dark .menu-card-items li { color: rgba(250, 247, 242, 0.65); border-bottom-color: rgba(255,255,255,0.06); }
+    .menu-card--dark .menu-card-items li::before { background: var(--crema); }
+
+    .menu-image-strip {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 280px;
+    }
+
+    .menu-image-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+      transition: transform 0.8s var(--ease-out);
+    }
+
+    .menu-image-strip:hover img { transform: scale(1.03); }
+
+    /* ============================================================
+       ATMOSPHERE
+    ============================================================ */
+    .atmosphere {
+      padding: 6rem 0 7rem;
+      overflow: hidden;
+    }
+
+    .atmosphere-header {
+      padding: 0 3rem;
+      max-width: 1440px;
+      margin: 0 auto 3.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .atmosphere-scroll-hint {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--warm-grey);
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .atmosphere-scroll-hint::after {
+      content: '';
+      display: block;
+      width: 40px; height: 1px;
+      background: var(--crema);
+    }
+
+    .atmosphere-track {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 0.5rem 3rem 1.5rem;
+      cursor: grab;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      user-select: none;
+    }
+
+    .atmosphere-track::-webkit-scrollbar { display: none; }
+    .atmosphere-track.is-dragging { cursor: grabbing; }
+
+    .atmosphere-slide {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .atmosphere-slide:nth-child(1) { width: clamp(240px, 26vw, 380px); height: clamp(340px, 42vw, 560px); }
+    .atmosphere-slide:nth-child(2) { width: clamp(300px, 36vw, 500px); height: clamp(340px, 42vw, 560px); }
+    .atmosphere-slide:nth-child(3) { width: clamp(200px, 22vw, 310px); height: clamp(340px, 42vw, 560px); }
+    .atmosphere-slide:nth-child(4) { width: clamp(260px, 30vw, 440px); height: clamp(340px, 42vw, 560px); }
+    .atmosphere-slide:nth-child(5) { width: clamp(230px, 28vw, 400px); height: clamp(340px, 42vw, 560px); }
+
+    .atmosphere-slide img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .atmosphere-slide:hover img { transform: scale(1.04); }
+
+    .atmosphere-caption {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 8, 3, 0.65) 0%, transparent 45%);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .atmosphere-slide:hover .atmosphere-caption { opacity: 1; }
+
+    .atmosphere-caption span {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: rgba(250, 247, 242, 0.85);
+      letter-spacing: 0.1em;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    .testimonials {
+      background: var(--espresso);
+      padding: 9rem 3rem 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonials-watermark {
+      position: absolute;
+      bottom: -1rem;
+      right: -0.5rem;
+      font-family: var(--font-serif);
+      font-size: clamp(7rem, 17vw, 15rem);
+      font-weight: 300;
+      color: rgba(212, 165, 116, 0.055);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .testimonials-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .testimonials-eyebrow {
+      font-family: var(--font-condensed);
+      font-size: 0.68rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--crema);
+      margin-bottom: 3.5rem;
+    }
+
+    .testimonial-wrap {
+      position: relative;
+      min-height: 180px;
+      transition: opacity 0.5s var(--ease-out);
+    }
+
+    .testimonial-wrap.is-fading { opacity: 0; }
+
+    .testimonial-stars {
+      display: flex;
+      justify-content: center;
+      gap: 0.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .testimonial-stars span { font-size: 1.1rem; color: var(--citrus); }
+
+    .testimonial-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--cream);
+      margin-bottom: 2rem;
+      letter-spacing: 0.01em;
+    }
+
+    .testimonial-source {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--latte);
+    }
+
+    .testimonials-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 3.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .testimonials-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(212, 165, 116, 0.22);
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+      padding: 0;
+    }
+
+    .testimonials-dot.is-active { background: var(--crema); transform: scale(1.35); }
+
+    /* ============================================================
+       LOCATION
+    ============================================================ */
+    .location {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 640px;
+    }
+
+    .location-map {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .location-map iframe {
+      width: 100%; height: 100%;
+      min-height: 500px;
+      border: none;
+      filter: sepia(0.35) contrast(0.92) brightness(0.98) saturate(0.8);
+      display: block;
+    }
+
+    .location-details {
+      background: var(--warm-white);
+      padding: 6rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .location-address {
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 2.4vw, 2.4rem);
+      font-weight: 300;
+      line-height: 1.35;
+      color: var(--charcoal);
+      margin-bottom: 3rem;
+    }
+
+    .location-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      margin-bottom: 3rem;
+    }
+
+    .location-meta-item {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .location-meta-label {
+      font-family: var(--font-condensed);
+      font-size: 0.62rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--crema);
+      min-width: 68px;
+      padding-top: 0.08rem;
+    }
+
+    .location-meta-value {
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .location-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      padding: 1rem 2rem;
+      border: 1.5px solid var(--espresso);
+      border-radius: 100px;
+      width: fit-content;
+      overflow: hidden;
+      position: relative;
+      transition: color 0.4s;
+    }
+
+    .location-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--espresso);
+      transform: translateX(-101%);
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .location-cta span,
+    .location-cta svg { position: relative; z-index: 1; }
+
+    .location-cta:hover { color: var(--cream); }
+    .location-cta:hover::before { transform: translateX(0); }
+
+    .location-cta svg {
+      width: 14px; height: 14px;
+      transition: transform 0.3s var(--ease-out);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .location-cta:hover svg { transform: translateX(3px); }
+
+    .location-aside {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--warm-grey);
+      margin-top: 1.5rem;
+    }
+
+    /* ============================================================
+       INSTAGRAM
+    ============================================================ */
+    .instagram {
+      padding: 8rem 3rem;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .instagram-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .instagram-handle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+    }
+
+    .instagram-tagline {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--warm-grey);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .instagram-item {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      display: block;
+    }
+
+    .instagram-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .instagram-item:hover img { transform: scale(1.07); }
+
+    .instagram-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 24, 10, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    .instagram-item:hover .instagram-overlay { opacity: 1; }
+
+    .instagram-overlay svg {
+      width: 30px; height: 30px;
+      stroke: var(--cream);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--espresso);
+      padding: 7rem 3rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .footer-ring-1 {
+      bottom: -3.5rem; right: 2.5rem;
+      width: 280px; height: 280px;
+      border: 38px solid rgba(212, 165, 116, 0.048);
+    }
+
+    .footer-ring-2 {
+      bottom: -6rem; right: 4.5rem;
+      width: 420px; height: 420px;
+      border: 24px solid rgba(212, 165, 116, 0.03);
+    }
+
+    .footer-ring-3 {
+      bottom: -9rem; right: 0;
+      width: 600px; height: 600px;
+      border: 18px solid rgba(212, 165, 116, 0.018);
+    }
+
+    .footer-farewell {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--latte);
+      margin-bottom: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--latte);
+      line-height: 1.7;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-condensed);
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--crema);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-nav-links a {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: rgba(250, 247, 242, 0.5);
+      transition: color 0.25s;
+    }
+
+    .footer-nav-links a:hover { color: var(--cream); }
+
+    .footer-email {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-email-sub {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: rgba(250, 247, 242, 0.35);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(212, 165, 116, 0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-copy {
+      font-family: var(--font-sans);
+      font-size: 0.73rem;
+      color: rgba(250, 247, 242, 0.28);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(212, 165, 116, 0.18);
+      border-radius: 50%;
+      color: rgba(250, 247, 242, 0.45);
+      transition: border-color 0.3s, color 0.3s, transform 0.3s;
+    }
+
+    .footer-social a:hover {
+      border-color: var(--crema);
+      color: var(--crema);
+      transform: translateY(-2px);
+    }
+
+    .footer-social svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1199px) {
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .menu-hero-image {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        height: 460px;
+        min-height: unset;
+      }
+      .menu-image-strip {
+        grid-column: 1 / -1;
+      }
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body { cursor: auto; }
+      .cursor-dot, .cursor-ring { display: none; }
+
+      .nav { padding: 1.25rem 1.5rem; }
+      .nav--scrolled { padding: 0.9rem 1.5rem; }
+      .nav-links { display: none; }
+
+      .hero-content { padding: 0 1.5rem; }
+      .scroll-indicator { right: 1.5rem; bottom: 2rem; }
+
+      .intro { padding: 7rem 1.5rem 8rem; }
+
+      .menu { padding: 5rem 1.5rem 6rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-hero-image { height: 320px; }
+      .menu-image-strip { height: 200px; }
+
+      .atmosphere-header { padding: 0 1.5rem; }
+      .atmosphere-track { padding: 0.5rem 1.5rem 1.5rem; }
+
+      .testimonials { padding: 6rem 1.5rem; }
+
+      .location { grid-template-columns: 1fr; }
+      .location-map iframe { min-height: 300px; }
+      .location-details { padding: 3.5rem 1.5rem; }
+
+      .instagram { padding: 5rem 1.5rem; }
+      .instagram-grid { gap: 0.5rem; }
+
+      footer { padding: 5rem 1.5rem 2.5rem; }
+      .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-bottom { flex-direction: column; gap: 1.5rem; text-align: center; }
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--crema);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="cursor-dot"  id="cursorDot"  aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ── NAVIGATION ─────────────────────────────────── -->
+  <nav class="nav" id="nav" aria-label="Primary navigation">
+    <a href="#" class="nav-logo" aria-label="Served. — back to top">Served.</a>
+    <ul class="nav-links" role="list">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#atmosphere">The Space</a></li>
+      <li><a href="#location">Find Us</a></li>
+    </ul>
+    <a href="#location" class="nav-cta">Visit Us</a>
+  </nav>
+
+  <main id="main">
+
+    <!-- ── 1. HERO ─────────────────────────────────────── -->
+    <section class="hero" id="hero" aria-label="Welcome to Served.">
+      <div class="hero-parallax" id="heroParallax" aria-hidden="true">
+        <div class="hero-bg"></div>
+      </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-label"   id="heroLabel">Wimbledon, London · Est. 2019</div>
+        <h1 class="hero-headline" id="heroHeadline">tucked<br>away.</h1>
+        <p class="hero-subline"   id="heroSubline">Wimbledon's favourite hideaway for&nbsp;exceptional coffee&nbsp;&amp;&nbsp;fresh&nbsp;juice</p>
+      </div>
+
+      <div class="scroll-indicator" id="scrollIndicator" aria-hidden="true">
+        <span class="scroll-indicator-label">Scroll</span>
+        <div class="scroll-indicator-line"></div>
+      </div>
+    </section>
+
+    <!-- ── 2. INTRO ────────────────────────────────────── -->
+    <section class="intro" aria-label="Our philosophy">
+      <div class="intro-blob" aria-hidden="true"></div>
+      <div class="intro-content reveal">
+        <blockquote class="intro-quote">
+          "Probably the smoothest coffee in Wimbledon. Definitely the friendliest welcome. We're not a chain. We're your neighbours."
+        </blockquote>
+        <p class="intro-attribution">— Served Coffee &amp; Juice, Wimbledon SW19</p>
+      </div>
+    </section>
+
+    <!-- ── 3. MENU ─────────────────────────────────────── -->
+    <section class="menu" id="menu" aria-label="Our menu">
+      <div class="reveal">
+        <div class="section-eyebrow">What we make</div>
+        <h2 class="section-title">The Offering</h2>
+      </div>
+
+      <div class="menu-grid">
+
+        <div class="menu-hero-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=82"
+            alt="A precisely crafted espresso at Served."
+            loading="lazy" width="900" height="1100">
+        </div>
+
+        <div class="menu-card menu-card--dark reveal reveal-d1">
+          <div class="menu-card-category">Coffee</div>
+          <ul class="menu-card-items">
+            <li>House Espresso</li>
+            <li>Oat Milk Latte</li>
+            <li>Flat White</li>
+            <li>Long Black</li>
+            <li>Cortado</li>
+          </ul>
+        </div>
+
+        <div class="menu-card reveal reveal-d2">
+          <div class="menu-card-category">Fresh Juice</div>
+          <ul class="menu-card-items">
+            <li>Orange (freshly squeezed)</li>
+            <li>Apple &amp; Ginger</li>
+            <li>Green Cleanse</li>
+            <li>Seasonal Special</li>
+          </ul>
+        </div>
+
+        <div class="menu-card reveal reveal-d3">
+          <div class="menu-card-category">Speciality</div>
+          <ul class="menu-card-items">
+            <li>Matcha Latte</li>
+            <li>Chai Latte</li>
+            <li>Hot Chocolate</li>
+          </ul>
+        </div>
+
+        <div class="menu-card reveal reveal-d4">
+          <div class="menu-card-category">Food</div>
+          <ul class="menu-card-items">
+            <li>Baked goods daily</li>
+            <li>Sandwiches &amp; toasties</li>
+            <li>Light bites</li>
+          </ul>
+        </div>
+
+        <div class="menu-image-strip reveal reveal-d5">
+          <img
+            src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=1400&q=80"
+            alt="Fresh baked goods and light bites at Served."
+            loading="lazy" width="1400" height="560">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── 4. ATMOSPHERE ──────────────────────────────── -->
+    <section class="atmosphere" id="atmosphere" aria-label="The atmosphere at Served.">
+      <div class="atmosphere-header">
+        <div class="reveal">
+          <div class="section-eyebrow">A moment for yourself</div>
+          <h2 class="section-title" style="margin-bottom: 0;">The Feeling</h2>
+        </div>
+        <span class="atmosphere-scroll-hint" aria-hidden="true">Drag to explore</span>
+      </div>
+
+      <div class="atmosphere-track" id="atmosphereTrack"
+           role="region" aria-label="Photo gallery of Served." tabindex="0">
+
+        <div class="atmosphere-slide">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80"
+               alt="The warm, welcoming interior of Served."
+               loading="lazy" width="900" height="1200">
+          <div class="atmosphere-caption"><span>The space</span></div>
+        </div>
+
+        <div class="atmosphere-slide">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=900&q=80"
+               alt="Coffee being carefully poured by hand."
+               loading="lazy" width="900" height="1200">
+          <div class="atmosphere-caption"><span>The craft</span></div>
+        </div>
+
+        <div class="atmosphere-slide">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=900&q=80"
+               alt="A peaceful working morning with coffee and laptop."
+               loading="lazy" width="900" height="1200">
+          <div class="atmosphere-caption"><span>Your morning ritual</span></div>
+        </div>
+
+        <div class="atmosphere-slide">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900&q=80"
+               alt="Friends catching up over coffee at Served."
+               loading="lazy" width="900" height="1200">
+          <div class="atmosphere-caption"><span>Good company</span></div>
+        </div>
+
+        <div class="atmosphere-slide">
+          <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=900&q=80"
+               alt="Freshly pressed juice being prepared."
+               loading="lazy" width="900" height="1200">
+          <div class="atmosphere-caption"><span>Freshly pressed</span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── 5. TESTIMONIALS ────────────────────────────── -->
+    <section class="testimonials" id="testimonials" aria-label="What our customers say">
+      <div class="testimonials-watermark" aria-hidden="true">Served.</div>
+
+      <div class="testimonials-inner">
+        <div class="testimonials-eyebrow">Heard on the street</div>
+
+        <div class="testimonial-wrap" id="testimonialWrap">
+          <div class="testimonial-stars" aria-label="Five stars">
+            <span aria-hidden="true">★</span><span aria-hidden="true">★</span>
+            <span aria-hidden="true">★</span><span aria-hidden="true">★</span>
+            <span aria-hidden="true">★</span>
+          </div>
+          <blockquote class="testimonial-text" id="testimonialText">
+            "Hidden gem alert. The oat milk latte here is unreal."
+          </blockquote>
+          <p class="testimonial-source" id="testimonialSource">Google Review · Wimbledon Local</p>
+        </div>
+
+        <div class="testimonials-nav" role="tablist" aria-label="Testimonial navigation">
+          <button class="testimonials-dot is-active" role="tab" aria-selected="true"
+                  aria-label="Testimonial 1" data-index="0"></button>
+          <button class="testimonials-dot" role="tab" aria-selected="false"
+                  aria-label="Testimonial 2" data-index="1"></button>
+          <button class="testimonials-dot" role="tab" aria-selected="false"
+                  aria-label="Testimonial 3" data-index="2"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 6. LOCATION ───────────────────────────────── -->
+    <section class="location" id="location" aria-label="Find Served.">
+
+      <div class="location-map">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-0.2167%2C51.3973%2C-0.1767%2C51.4173&amp;layer=mapnik&amp;marker=51.4073%2C-0.1967"
+          title="Map showing Served. at 246 Alexandra Road, Wimbledon"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="location-details">
+        <div class="reveal">
+          <div class="section-eyebrow">The Destination</div>
+          <h2 class="location-address">
+            246 Alexandra Road,<br>London SW19 7JZ
+          </h2>
+        </div>
+
+        <div class="location-meta reveal reveal-d1">
+          <div class="location-meta-item">
+            <span class="location-meta-label">Hours</span>
+            <span class="location-meta-value">
+              Mon – Fri &nbsp;&nbsp;8am – 6pm<br>
+              Weekends &nbsp;9am – 5pm
+            </span>
+          </div>
+          <div class="location-meta-item">
+            <span class="location-meta-label">By Tube</span>
+            <span class="location-meta-value">
+              2 min walk from South Wimbledon.<br>
+              Look for the sage green awning.
+            </span>
+          </div>
+          <div class="location-meta-item">
+            <span class="location-meta-label">Email</span>
+            <span class="location-meta-value">hello@servedwimbledon.co.uk</span>
+          </div>
+        </div>
+
+        <a href="https://maps.google.com/?q=246+Alexandra+Road+London+SW19+7JZ"
+           class="location-cta reveal reveal-d2"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Get directions to Served. on Google Maps">
+          <span>Get Directions</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <p class="location-aside reveal reveal-d3">
+          Worth the detour. We promise.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── 7. INSTAGRAM ──────────────────────────────── -->
+    <section class="instagram" aria-label="Follow us on Instagram">
+      <div class="instagram-header reveal">
+        <p class="instagram-handle">@served.coffeeandjuice</p>
+        <p class="instagram-tagline">Follow the journey</p>
+      </div>
+
+      <div class="instagram-grid">
+
+        <a href="https://instagram.com/served.coffeeandjuice"
+           class="instagram-item reveal reveal-d1"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="View post on Instagram">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"
+               alt="Espresso shot" loading="lazy" width="600" height="600">
+          <div class="instagram-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </a>
+
+        <a href="https://instagram.com/served.coffeeandjuice"
+           class="instagram-item reveal reveal-d2"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="View post on Instagram">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80"
+               alt="Café morning atmosphere" loading="lazy" width="600" height="600">
+          <div class="instagram-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </a>
+
+        <a href="https://instagram.com/served.coffeeandjuice"
+           class="instagram-item reveal reveal-d3"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="View post on Instagram">
+          <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=600&q=80"
+               alt="Fresh pressed juice" loading="lazy" width="600" height="600">
+          <div class="instagram-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </a>
+
+        <a href="https://instagram.com/served.coffeeandjuice"
+           class="instagram-item reveal reveal-d4"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="View post on Instagram">
+          <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80"
+               alt="Freshly baked goods" loading="lazy" width="600" height="600">
+          <div class="instagram-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </a>
+
+        <a href="https://instagram.com/served.coffeeandjuice"
+           class="instagram-item reveal reveal-d5"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="View post on Instagram">
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&q=80"
+               alt="Morning light through the café window" loading="lazy" width="600" height="600">
+          <div class="instagram-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </a>
+
+        <a href="https://instagram.com/served.coffeeandjuice"
+           class="instagram-item reveal reveal-d6"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="View post on Instagram">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80"
+               alt="Cosy corner table at Served." loading="lazy" width="600" height="600">
+          <div class="instagram-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────── -->
+  <footer aria-label="Site footer">
+    <div class="footer-ring footer-ring-1" aria-hidden="true"></div>
+    <div class="footer-ring footer-ring-2" aria-hidden="true"></div>
+    <div class="footer-ring footer-ring-3" aria-hidden="true"></div>
+
+    <p class="footer-farewell reveal">See you soon.</p>
+
+    <div class="footer-top">
+      <div class="reveal">
+        <div class="footer-wordmark">Served.</div>
+        <p class="footer-tagline">
+          Coffee &amp; Juice, crafted with care.<br>
+          246 Alexandra Road, Wimbledon.
+        </p>
+      </div>
+
+      <div class="reveal reveal-d1">
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-nav-links">
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#atmosphere">The Space</a></li>
+          <li><a href="#location">Find Us</a></li>
+          <li><a href="https://instagram.com/served.coffeeandjuice" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+
+      <div class="reveal reveal-d2">
+        <div class="footer-col-title">Say Hello</div>
+        <p class="footer-email">hello@servedwimbledon.co.uk</p>
+        <p class="footer-email-sub">We'd love to hear from you.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 Served Coffee &amp; Juice · Made in Wimbledon</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/served.coffeeandjuice"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Follow us on Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+        <a href="https://maps.google.com/?q=246+Alexandra+Road+London+SW19+7JZ"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Find us on Google Maps">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile      = () => window.innerWidth <= 767;
+
+    /* ── Hero reveal sequence ── */
+    function initHeroReveal() {
+      const label     = document.getElementById('heroLabel');
+      const headline  = document.getElementById('heroHeadline');
+      const subline   = document.getElementById('heroSubline');
+      const indicator = document.getElementById('scrollIndicator');
+
+      const show = (el, delay) => {
+        if (!el) return;
+        if (reducedMotion) { el.classList.add('revealed'); return; }
+        setTimeout(() => el.classList.add('revealed'), delay);
+      };
+
+      show(label,     320);
+      show(headline,  560);
+      show(subline,  1020);
+      show(indicator,1480);
+    }
+
+    /* ── Scroll reveals via IntersectionObserver ── */
+    function initScrollReveals() {
+      const els = document.querySelectorAll('.reveal');
+
+      if (reducedMotion) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-visible');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -30px 0px' });
+
+      els.forEach(el => obs.observe(el));
+    }
+
+    /* ── Navigation: transparent → frosted on scroll ── */
+    function initNav() {
+      const nav = document.getElementById('nav');
+      const update = () => nav.classList.toggle('nav--scrolled', window.scrollY > 70);
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    }
+
+    /* ── Hero parallax ── */
+    function initParallax() {
+      if (reducedMotion) return;
+      const parallax = document.getElementById('heroParallax');
+      if (!parallax) return;
+
+      let ticking = false;
+
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        requestAnimationFrame(() => {
+          const y = window.scrollY;
+          if (y < window.innerHeight * 1.8) {
+            parallax.style.transform = `translateY(${y * 0.32}px)`;
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }, { passive: true });
+    }
+
+    /* ── Custom cursor ── */
+    function initCursor() {
+      if (isMobile()) return;
+
+      const dot  = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+      let mouseX = 0, mouseY = 0;
+      let ringX  = 0, ringY  = 0;
+
+      document.addEventListener('mousemove', e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = mouseX + 'px';
+        dot.style.top  = mouseY + 'px';
+      });
+
+      (function animateRing() {
+        ringX += (mouseX - ringX) * 0.11;
+        ringY += (mouseY - ringY) * 0.11;
+        ring.style.left = ringX + 'px';
+        ring.style.top  = ringY + 'px';
+        requestAnimationFrame(animateRing);
+      })();
+
+      const interactives = document.querySelectorAll('a, button, .menu-card, .atmosphere-slide, .instagram-item');
+      interactives.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          dot.classList.add('is-hover');
+          ring.classList.add('is-hover');
+        });
+        el.addEventListener('mouseleave', () => {
+          dot.classList.remove('is-hover');
+          ring.classList.remove('is-hover');
+        });
+      });
+    }
+
+    /* ── Testimonials carousel ── */
+    function initTestimonials() {
+      const data = [
+        {
+          text:   '"Hidden gem alert. The oat milk latte here is unreal."',
+          source: 'Google Review · Wimbledon Local'
+        },
+        {
+          text:   '"My new favourite spot to work from. Great vibes, even better coffee."',
+          source: 'Local Regular · SW19'
+        },
+        {
+          text:   '"Finally, a proper juice bar in Wimbledon. Fresh and absolutely delicious."',
+          source: 'Health & Wellness Blogger'
+        }
+      ];
+
+      const wrap   = document.getElementById('testimonialWrap');
+      const textEl = document.getElementById('testimonialText');
+      const srcEl  = document.getElementById('testimonialSource');
+      const dots   = document.querySelectorAll('.testimonials-dot');
+
+      let current = 0;
+      let timer;
+
+      function show(index) {
+        wrap.classList.add('is-fading');
+        setTimeout(() => {
+          current = index;
+          textEl.textContent = data[current].text;
+          srcEl.textContent  = data[current].source;
+          dots.forEach((d, i) => {
+            d.classList.toggle('is-active', i === current);
+            d.setAttribute('aria-selected', i === current ? 'true' : 'false');
+          });
+          wrap.classList.remove('is-fading');
+        }, 480);
+      }
+
+      function startTimer() {
+        timer = setInterval(() => show((current + 1) % data.length), 6000);
+      }
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          clearInterval(timer);
+          show(i);
+          startTimer();
+        });
+      });
+
+      const section = document.getElementById('testimonials');
+      section.addEventListener('mouseenter', () => clearInterval(timer));
+      section.addEventListener('mouseleave', startTimer);
+
+      startTimer();
+    }
+
+    /* ── Atmosphere drag scroll ── */
+    function initDragScroll() {
+      const track = document.getElementById('atmosphereTrack');
+      if (!track) return;
+
+      let isDown = false, startX, scrollLeft;
+
+      track.addEventListener('mousedown', e => {
+        isDown     = true;
+        startX     = e.pageX - track.offsetLeft;
+        scrollLeft = track.scrollLeft;
+        track.classList.add('is-dragging');
+      });
+
+      track.addEventListener('mouseleave', () => { isDown = false; track.classList.remove('is-dragging'); });
+      track.addEventListener('mouseup',    () => { isDown = false; track.classList.remove('is-dragging'); });
+
+      track.addEventListener('mousemove', e => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x    = e.pageX - track.offsetLeft;
+        const walk = (x - startX) * 1.8;
+        track.scrollLeft = scrollLeft - walk;
+      });
+    }
+
+    /* ── Boot ── */
+    document.addEventListener('DOMContentLoaded', () => {
+      initHeroReveal();
+      initScrollReveals();
+      initNav();
+      initParallax();
+      initCursor();
+      initTestimonials();
+      initDragScroll();
+    });
+  </script>
+
+</body>
+</html>
